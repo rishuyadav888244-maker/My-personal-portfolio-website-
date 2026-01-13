@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Portfolio</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        nav {
+            background: #222;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .section {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        #home {
+            background: #007bff;
+            color: white;
+        }
+
+        #home span {
+            color: yellow;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: black;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px auto;
+            width: 70%;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        form input, form textarea {
+            width: 60%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>MyPortfolio</h2>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="section">
+        <h1>Hello, I'm <span>Rishu</span></h1>
+        <p>BCA Student | Web & Data Enthusiast</p>
+        <button id="btn">Know More</button>
+    </section>
+
+    <section id="about" class="section">
+        <h2>About Me</h2>
+        <p>
+            I am a BCA student with interest in web development and data analytics.
+            I like building small projects to improve my practical skills.
+        </p>
+    </section>
+
+    <section id="projects" class="section">
+        <h2>My Projects</h2>
+
+        <div class="card">
+            <h3>Library Management System</h3>
+            <p>Python and SQL based project for managing books and students.</p>
+        </div>
+
+        <div class="card">
+            <h3>Student Performance Analysis</h3>
+            <p>Data analysis using Python, Pandas, and Matplotlib.</p>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2>Contact Me</h2>
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name" required><br>
+            <input type="email" placeholder="Your Email" required><br>
+            <textarea placeholder="Your Message" required></textarea><br>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 Rishu | Simple Portfolio Website</p>
+    </footer>
+
+    <script>
+        $(document).ready(function () {
+
+            $("#btn").click(function () {
+                $("html, body").animate({
+                    scrollTop: $("#about").offset().top
+                }, 800);
+            });
+
+            $("#contactForm").submit(function (e) {
+                e.preventDefault();
+                alert("Thank you! Your message has been sent.");
+                this.reset();
+            });
+
+        });
+    </script>
+
+</body>
+</html>
